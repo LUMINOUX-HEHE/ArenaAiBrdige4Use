@@ -1,0 +1,5 @@
+{
+  "project": "lmarena-bridge",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible bridge service for LM Arena using user-provided session cookies"
+}

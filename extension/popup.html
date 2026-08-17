@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.green { background: #4ade80; }
+    .dot.red { background: #f87171; }
+    .dot.yellow { background: #facc15; }
+    .title { font-weight: 600; font-size: 15px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #2a2a4a;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #94a3b8; }
+    .value { font-weight: 500; }
+    .btn {
+      width: 100%;
+      padding: 8px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2563eb; }
+    .btn:disabled { background: #475569; cursor: not-allowed; }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid #3b82f6;
+      color: #3b82f6;
+      margin-top: 8px;
+    }
+    .btn.secondary:hover { background: #1e3a5f; }
+    .empty { color: #64748b; font-style: italic; margin: 8px 0; }
+    .error { color: #f87171; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="dot" id="statusDot"></span>
+    <span class="title">LMArena Bridge</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Server</span>
+    <span class="value" id="serverStatus">Checking...</span>
+  </div>
+  <div class="row">
+    <span class="label">Last Push</span>
+    <span class="value" id="lastPush">Never</span>
+  </div>
+  <div class="row">
+    <span class="label">Auth Token</span>
+    <span class="value" id="hasAuth">No</span>
+  </div>
+  <div class="row">
+    <span class="label">CF Clearance</span>
+    <span class="value" id="hasCf">No</span>
+  </div>
+  <div class="row">
+    <span class="label">V3 Tokens</span>
+    <span class="value" id="v3Count">0</span>
+  </div>
+  <div class="row">
+    <span class="label">Models</span>
+    <span class="value" id="modelCount">0</span>
+  </div>
+
+  <button class="btn" id="pushNow">Push Now</button>
+  <button class="btn secondary" id="checkStatus">Check Status</button>
+  <div class="error" id="errorMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

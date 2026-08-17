@@ -1,0 +1,29 @@
+(() => {
+  const scripts = [...document.scripts].map(s => s.textContent || "");
+  const src = scripts.find(s => s.includes('\\"initialModels\\"'));
+
+  if (!src) {
+    console.error("❌ initialModels not found");
+    return;
+  }
+
+  const re =
+    /\\"id\\":\\"([0-9a-f-]{36})\\"[\s\S]{0,1500}?\\"publicName\\":\\"([^"]+)\\"[\s\S]{0,500}?\\"userSelectable\\":(true|false)/g;
+
+  const models = {};
+  let m;
+
+  while ((m = re.exec(src))) {
+    const [, id, name, selectable] = m;
+
+    if (selectable === "true") {
+      models[name] = id;
+    }
+  }
+
+  console.log(`✅ Found ${Object.keys(models).length} selectable models`);
+  console.log(JSON.stringify(models, null, 2));
+
+  copy(JSON.stringify(models, null, 2));
+  console.log("📋 Copied JSON to clipboard");
+})();

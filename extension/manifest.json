@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LMArena Bridge Token Pusher",
+  "version": "1.0.0",
+  "description": "Auto-pushes cookies and reCAPTCHA tokens from arena.ai to the local LMArena Bridge",
+  "permissions": [
+    "cookies",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://arena.ai/*",
+    "http://localhost:8000/*",
+    "http://localhost:9999/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://arena.ai/*", "http://localhost:9999/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LMArena Bridge"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://arena.ai/*", "http://localhost:9999/*"]
+    }
+  ]
+}
